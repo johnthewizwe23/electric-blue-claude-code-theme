@@ -1,4 +1,4 @@
-import type { Register, ThemeSetArgs } from 'claude-code'
+import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 import { makeColors } from './make-colors.js'
 
 const { theme, problems } = makeColors({
@@ -55,6 +55,16 @@ const LOOK: ThemeSetArgs = {
   },
 }
 
+const IS_ON = { plugin: 'electric-blue', key: 'isOn' } as const
+
+async function apply($: EngineInterface) {
+  const bad = problems.find(l => l.startsWith("Desktop won't paint"))
+  if (bad) $.ui.toast(bad)
+  let set
+  try { set = await $.theme.set(LOOK) } catch (err) { $.ui.log(String(err)); set = await $.theme.set(BASE) }
+  if (!set.isDrawn) $.ui.status(set.reason)
+}
+
 export const register: Register = on => {
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
     if ((e.surface !== 'desktop' && e.surface !== 'mobile') || e.props.scene !== 'neon-glow') return next(e)
@@ -62,11 +72,24 @@ export const register: Register = on => {
     return <Svg source={SCENE} alt="Slow drifting blue glows on black" />
   })
   on('session.start', async ($, e, next) => {
-    const bad = problems.find(l => l.startsWith("Desktop won't paint"))
-    if (bad) $.ui.toast(bad)
-    let set
-    try { set = await $.theme.set(LOOK) } catch (err) { $.ui.log(String(err)); set = await $.theme.set(BASE) }
-    if (!set.isDrawn) $.ui.status(set.reason)
+    await $.command.register({
+      name: 'electric-blue',
+      description: 'Electric Blue theme for this chat: /electric-blue on or /electric-blue off',
+    })
+    const { value } = await $.state.get(IS_ON)
+    if (value === true) await apply($)
     return next(e)
+  })
+
+  on('command.run', { command: 'electric-blue' }, async ($, e) => {
+    const arg = e.args.trim().toLowerCase()
+    if (arg !== 'on' && arg !== 'off') return { text: 'Use /electric-blue on or /electric-blue off' }
+    await $.state.set(IS_ON, arg === 'on', { lasts: 'transcript' })
+    if (arg === 'on') {
+      await apply($)
+      return { text: 'Electric Blue is on for this chat.' }
+    }
+    await $.theme.clear()
+    return { text: 'Electric Blue is off for this chat.' }
   })
 }

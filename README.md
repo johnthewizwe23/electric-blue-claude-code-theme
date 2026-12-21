@@ -10,4 +10,11 @@ In Claude Code:
 /plugin install electric-blue --marketplace johnthewizwe23/electric-blue-claude-code-theme
 ```
 
+## Use it in a chat
+
+The theme is off until you turn it on, chat by chat:
+
+- `/electric-blue on` turns it on in this chat. The chat remembers it.
+- `/electric-blue off` turns it off again.
+
 The look draws in the Claude desktop and mobile apps. Terminals and editors don't draw themes. With reduce motion turned on, the backdrop stays still.

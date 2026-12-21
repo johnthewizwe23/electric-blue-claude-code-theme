@@ -1,1 +1,6 @@
-{ "name": "electric-blue", "version": "0.4.0", "description": "Electric blue Claude Code theme: near-black background, electric blue accents, drifting glow backdrop" }
+{
+  "name": "electric-blue",
+  "version": "0.5.0",
+  "description": "Electric blue Claude Code theme: near-black background, electric blue accents, drifting glow backdrop",
+  "types": "./types/index.d.ts"
+}
