@@ -1,0 +1,7 @@
+{
+  "name": "electric-blue-claude-code-theme",
+  "owner": { "name": "johnthewizwe23" },
+  "plugins": [
+    { "name": "electric-blue", "source": "./plugins/electric-blue", "description": "Near-black background, electric blue accents and a slow drifting blue glow backdrop for the Claude desktop and mobile apps." }
+  ]
+}
